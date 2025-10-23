@@ -6,13 +6,47 @@
 
 import csv
 import sys
+import os
 import json
 from pathlib import Path
 from typing import List, Dict, Optional
 
 
+def get_data_dir() -> Path:
+    """
+    Определяет директорию для хранения данных в зависимости от платформы.
+
+    Windows: %LOCALAPPDATA%\\gohran-check
+    Linux/macOS: ./data или ~/.local/share/gohran-check (если запущен из установленного места)
+
+    Returns:
+        Path объект с путём к директории данных
+    """
+    if sys.platform == "win32":
+        # Для Windows используем LOCALAPPDATA
+        appdata = os.environ.get('LOCALAPPDATA')
+        if appdata:
+            data_dir = Path(appdata) / "gohran-check"
+        else:
+            # Fallback если LOCALAPPDATA не найден
+            data_dir = Path.home() / "AppData" / "Local" / "gohran-check"
+    else:
+        # Для Linux/macOS - проверяем откуда запущен скрипт
+        script_dir = Path(__file__).parent
+        local_data = script_dir / "data"
+
+        # Если есть локальная папка data (например при разработке), используем её
+        if local_data.exists() or (script_dir / "pyproject.toml").exists():
+            data_dir = local_data
+        else:
+            # Иначе используем стандартную директорию пользователя
+            data_dir = Path.home() / ".local" / "share" / "gohran-check"
+
+    return data_dir
+
+
 # Константы
-DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR = get_data_dir()
 CURRENT_FILE = DATA_DIR / "registry_current.csv"
 
 # Индексы колонок в CSV
@@ -37,7 +71,7 @@ def read_registry() -> List[Dict[str, str]]:
     if not CURRENT_FILE.exists():
         raise FileNotFoundError(
             f"Файл реестра не найден: {CURRENT_FILE}\n"
-            f"Запустите сначала: uv run python main.py"
+            f"Запустите сначала gohran-check для скачивания реестра"
         )
 
     organizations = []

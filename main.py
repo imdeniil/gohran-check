@@ -5,6 +5,7 @@
 """
 
 import sys
+import os
 import logging
 from pathlib import Path
 from datetime import datetime
@@ -15,10 +16,45 @@ import httpx
 from bs4 import BeautifulSoup
 
 
+def get_data_dir() -> Path:
+    """
+    Определяет директорию для хранения данных в зависимости от платформы.
+
+    Windows: %LOCALAPPDATA%\\gohran-check
+    Linux/macOS: ./data или ~/.local/share/gohran-check (если запущен из установленного места)
+
+    Returns:
+        Path объект с путём к директории данных
+    """
+    if sys.platform == "win32":
+        # Для Windows используем LOCALAPPDATA
+        appdata = os.environ.get('LOCALAPPDATA')
+        if appdata:
+            data_dir = Path(appdata) / "gohran-check"
+        else:
+            # Fallback если LOCALAPPDATA не найден
+            data_dir = Path.home() / "AppData" / "Local" / "gohran-check"
+    else:
+        # Для Linux/macOS - проверяем откуда запущен скрипт
+        script_dir = Path(__file__).parent
+        local_data = script_dir / "data"
+
+        # Если есть локальная папка data (например при разработке), используем её
+        if local_data.exists() or (script_dir / "pyproject.toml").exists():
+            data_dir = local_data
+        else:
+            # Иначе используем стандартную директорию пользователя
+            data_dir = Path.home() / ".local" / "share" / "gohran-check"
+
+    # Создаём директорию если её нет
+    data_dir.mkdir(parents=True, exist_ok=True)
+    return data_dir
+
+
 # Константы
 REGISTRY_URL = "https://probpalata.gov.ru/deyatelnost/specuchyot/registry"
 DATE_SELECTOR = ".page-inside__content__container > p:nth-child(2)"
-DATA_DIR = Path(__file__).parent / "data"
+DATA_DIR = get_data_dir()
 CURRENT_FILE = DATA_DIR / "registry_current.csv"
 LAST_UPDATE_FILE = DATA_DIR / "last_update.txt"
 
@@ -155,10 +191,11 @@ def main():
     """Основная функция скрипта."""
     logger.info("=" * 50)
     logger.info("Запуск скрипта проверки обновлений реестра")
+    logger.info(f"Директория данных: {DATA_DIR}")
     logger.info("=" * 50)
 
-    # Создаем директорию для данных если её нет
-    DATA_DIR.mkdir(exist_ok=True)
+    # Директория уже создана в get_data_dir(), но проверим ещё раз
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     # Получаем текущую дату обновления с сайта
     current_date = get_update_date()

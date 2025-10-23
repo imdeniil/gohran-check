@@ -5,6 +5,23 @@
 Формат основан на [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 и этот проект придерживается [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2] - 2025-10-23
+
+### Changed
+- **Windows: автоматическое создание директорий в APPDATA**
+  - Данные теперь хранятся в `%LOCALAPPDATA%\gohran-check\` вместо рядом с .exe
+  - Не требуется вручную создавать папку data
+  - Приложение автоматически создаёт все необходимые директории при первом запуске
+  - Linux остаётся без изменений (использует ./data при разработке)
+- Обновлены main.py и search.py с функцией `get_data_dir()`
+- Улучшена кроссплатформенная совместимость
+
+### Technical Details
+- Добавлена функция `get_data_dir()` для определения правильной директории данных
+- Windows: использует `os.environ.get('LOCALAPPDATA')` с fallback
+- Linux/macOS: умное определение между ./data и ~/.local/share/gohran-check
+- Автоматическое создание директорий с `mkdir(parents=True, exist_ok=True)`
+
 ## [0.2.1] - 2025-10-23
 
 ### Changed

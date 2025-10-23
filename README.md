@@ -27,20 +27,22 @@
 ### Вариант 1: Готовые исполняемые файлы (Рекомендуется)
 
 Скачайте последний релиз для вашей платформы:
-- **Windows**: `gohran-check-windows-v0.2.0.zip`
-- **Linux**: `gohran-check-linux-v0.2.0.tar.gz`
+- **Windows**: `gohran-check-windows-v0.2.2.zip`
+- **Linux**: `gohran-check-linux-v0.2.2.tar.gz`
 
 **Windows:**
 1. Распакуйте архив
-2. Создайте папку `data` рядом с .exe файлами
-3. Запустите `gohran-check.exe` для обновления реестра
-4. Используйте `gohran-search.exe` для поиска
+2. Запустите `gohran-check.exe` для обновления реестра
+3. Используйте `gohran-search.exe` для поиска
+
+> 📁 **Данные автоматически сохраняются в** `%LOCALAPPDATA%\gohran-check\`
+> Обычно: `C:\Users\ВашеИмя\AppData\Local\gohran-check\`
+> Создание папок происходит автоматически при первом запуске
 
 **Linux:**
 ```bash
-tar -xzf gohran-check-linux-v0.2.0.tar.gz
+tar -xzf gohran-check-linux-v0.2.2.tar.gz
 cd gohran-check
-mkdir data
 chmod +x gohran-check gohran-search
 ./gohran-check  # Обновление реестра
 ./gohran-search --help  # Справка по поиску
