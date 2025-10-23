@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv:*)",
+      "Bash(dir)",
+      "Bash(mkdir:*)",
+      "Bash(powershell:*)",
+      "Bash(dir:*)",
+      "Bash(del test_output.json)",
+      "Bash(build_windows.bat)",
+      "Bash(cmd:*)",
+      "Bash(dist\\gohran-search.exe:*)",
+      "Bash(./dist/gohran-search.exe --help)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__get-library-docs",
+      "Bash(git add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

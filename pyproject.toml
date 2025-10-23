@@ -1,0 +1,16 @@
+[project]
+name = "gohran-check"
+version = "0.2.0"
+description = "Консольный скрипт для мониторинга обновлений реестра Пробирной палаты России"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.14.2",
+    "httpx>=0.28.1",
+    "lxml>=6.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pyinstaller>=6.16.0",
+]

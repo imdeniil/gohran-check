@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# PyInstaller
+*.spec
+
+# Release builds
+release/
+
+# Data files
+data/*.csv
+data/*.txt
+data/*.log
+
+# Logs
+logs/
+
+# Wrapper scripts (created by install.sh)
+gohran-check
+gohran-search
