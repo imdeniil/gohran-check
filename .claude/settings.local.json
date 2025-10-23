@@ -13,7 +13,11 @@
       "Bash(./dist/gohran-search.exe --help)",
       "mcp__context7__resolve-library-id",
       "mcp__context7__get-library-docs",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: gohran-check v0.2.1\n\nAdd complete gohran-check project with:\n- Automatic registry monitoring (main.py)\n- Organization search functionality (search.py)\n- JSON API support\n- PyInstaller build scripts for Windows/Linux\n- Automated Linux installer with uv best practices\n- Comprehensive documentation including UV_GUIDE.md\n\nFeatures:\n- Auto-checks probpalata.gov.ru registry updates\n- Searches by organization name or INN\n- Exports results as JSON\n- Standalone executables (no Python required)\n- Smart installation with uv package manager\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(gh:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []
